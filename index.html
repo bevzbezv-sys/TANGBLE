@@ -653,6 +653,26 @@ p,li{text-wrap:pretty}
   .ps.static .ps-text{height:auto}
   .ps.static .ps-lead,.ps.static .ps-steps{display:grid}
 }
+/* невысокие экраны ноутбуков: заголовок и текст паспорта помещаются целиком */
+@media (min-width:901px) and (max-height:820px){
+  .ps .stair{font-size:clamp(34px,7vh,64px)}
+  .ps-lead{font-size:15px;margin-top:10px}
+}
+
+/* лесенка остаётся только там, где ей хватает места: «Выберите свой формат», «Свежие находки», «Истории вещей» */
+.hero .stair .l2,#h-pass .l2,#h-col .l2{padding-left:0}
+/* заголовок паспорта — ровно две строки и никогда не заходит под паспорт */
+.ps .stair .l2{white-space:nowrap}
+@container site (min-width:901px){.ps .stair{font-size:clamp(44px,7vh,80px)}}
+/* финал: «Освободите место» в одну строку и на планшете */
+#h-final .l1,#h-final .l2{white-space:nowrap}
+@container site (min-width:901px){#h-final{font-size:clamp(40px,4.6cqi,72px)}}
+
+/* главный экран: обе строки одного кегля, чтобы курсив не спорил с гротеском */
+.hero .stair .l2{font-size:1em}
+@container site (min-width:901px) and (max-width:1300px){.hero h1.stair{font-size:clamp(44px,5.2cqi,68px)}}
+/* пластинка на главном экране подсвечивается так же, как камера, кассета и плеер — без второго ореола */
+.o-vinyl::before{display:none}
 /* ---------- свайп-ленты: истории и полки — только телефон (17.12) ---------- */
 .sw-ctl{display:none}
 @container site (max-width:900px){
@@ -674,7 +694,7 @@ p,li{text-wrap:pretty}
 #swShelf{--sw:86%;margin-top:28px}
 #swShelf>div{min-height:180px}
 }
-</style>
+.top{transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}.top.hide{transform:translateY(-105%)}@media (prefers-reduced-motion:reduce){.top{transition:background .3s}}.fic{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:8px 8px 8px 14px;border-radius:999px;font-size:13px;line-height:1.3;color:#EAE8D7;background:rgba(14,13,12,.72);border:1px solid rgba(234,232,215,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.fic b{font-weight:500;color:#E9B48E}.fic button{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#EAE8D7;background:rgba(234,232,215,.1)}.fic button:hover{background:rgba(234,232,215,.2)}.fic.off{display:none}</style>
 <!-- Яндекс.Метрика, счётчик 115212586 -->
 <script>window.YM_ID=115212586;
 if(window.YM_ID){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id="+window.YM_ID,"ym");
@@ -741,7 +761,7 @@ ym(window.YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.r
 <section class="sec" id="catalog" aria-labelledby="h-cats">
   <div class="wrap">
     <div class="car-head">
-      <div class="sec-title"><h2 class="stair" id="h-cats"><span class="l1">Выберите</span><span class="l2">свой формат.</span></h2><p class="lead sec-lead">Носители и&nbsp;техника, на&nbsp;которой их&nbsp;слушают и&nbsp;снимают.</p></div>
+      <div class="sec-title"><h2 class="stair" id="h-cats"><span class="l1">Выберите</span><span class="l2">свой формат.</span></h2><p class="lead sec-lead">Пластинки, кассеты и&nbsp;плёнка&nbsp;— и&nbsp;проигрыватели, плееры и&nbsp;камеры к&nbsp;ним.</p></div>
       <div class="car-ctrl">
         <button class="round" id="cprev" aria-label="Предыдущие категории"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
         <button class="round" id="cnext" aria-label="Следующие категории"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
@@ -890,7 +910,7 @@ ym(window.YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.r
   <div class="wrap">
     <div class="head">
       <h2 class="stair" id="h-com"><span class="l1">Истории вещей</span><span class="l2">и&nbsp;их&nbsp;владельцев.</span></h2>
-      <p class="lead sec-lead">Как вещи попадают в&nbsp;коллекции и&nbsp;что с&nbsp;ними происходит дальше.</p>
+      <p class="lead sec-lead">Как вещи попадают в&nbsp;коллекции и&nbsp;что с&nbsp;ними происходит дальше. Истории придуманы для&nbsp;демонстрации концепта.</p>
     </div>
     <div class="stories swipe" id="swStory">
       <a class="story glass gleam" href="#community" data-toast="" style="--ga: 107deg; --gd: 25s; --gdl: -4s;">
@@ -913,7 +933,7 @@ ym(window.YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.r
       </a>
     </div>
     <div class="sw-ctl" data-for="swStory"><button class="round sw-prev" aria-label="Предыдущая история"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="sw-count" aria-live="polite"></span><button class="round sw-next" aria-label="Следующая история"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    <p style="margin:32px 0 0"><a class="btn btn-secondary" href="#community" data-toast="">Перейти в&nbsp;сообщество<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+    <p style="margin:32px 0 0"><a class="btn btn-secondary" href="https://t.me/tangible_club" target="_blank" rel="noopener" data-goal="tg_click">Перейти в&nbsp;сообщество<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
   </div>
 </section>
 
@@ -932,9 +952,9 @@ ym(window.YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.r
     <div class="foot">
       <a class="logo" href="#main" aria-label="Tangible — наверх">TANGIBLE</a>
       <nav aria-label="Ссылки в подвале">
-        <a href="catalog.html">Каталог</a><a href="#community">Сообщество</a><a href="#community">Гайды</a><a href="#about">О&nbsp;проекте</a><a href="#about">Как проходят сделки</a><a href="#about">Контакты</a>
+        <a href="catalog.html">Каталог</a><a href="#community">Сообщество</a><a href="#about">О&nbsp;проекте</a><a href="signup.html">Собрать полку</a>
       </nav>
-      <div class="social"><a href="#about">YouTube</a><a href="#about">Telegram</a></div>
+      <div class="social"><a href="https://t.me/tangible_club" target="_blank" rel="noopener" data-goal="tg_click">Telegram</a></div>
     </div>
     <p class="note legal">© 2026 Tangible&nbsp;— учебный концепт. Предметы и&nbsp;цены&nbsp;— демо-данные, не&nbsp;реальные предложения.</p>
     <p class="note legal credits">Фото товаров&nbsp;— Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Black_Sabbath_-_Paranoid_(5171038478).jpg">Diego Torres Silvestre</a>, CC&nbsp;BY&nbsp;2.0; <a href="https://commons.wikimedia.org/wiki/File:Olympus_Trip_35.jpg">Joost J. Bakker</a>, CC&nbsp;BY&nbsp;2.0; <a href="https://commons.wikimedia.org/wiki/File:TDK_D90_cassette_in_case_(angle)_IMG_6789-mod_(13845943764).jpg">stuart.childs</a>, CC&nbsp;BY&nbsp;2.0; <a href="https://commons.wikimedia.org/wiki/File:Sony_Walkman_WM-2013.jpg">Accurimbono</a>, CC&nbsp;BY-SA&nbsp;4.0; <a href="https://commons.wikimedia.org/wiki/File:Veprintsev_LP.jpg">Shyamal L.</a>, CC0. Снимки обрезаны.</p>
@@ -1043,7 +1063,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
 (function(){
   const sec=document.querySelector('.ps'),sc=document.getElementById('psScroll'),card=document.getElementById('ppCard');
   if(!sec||!sc||!card)return;
-  const stage=sec.querySelector('.ps-stage'),zone=sec.querySelector('.ps-card-zone'),rec=document.getElementById('psRec'),tracks=[...document.querySelectorAll('#psTracks li')],now=document.getElementById('psNow');
+  const lead=sec.querySelector('.ps-lead'),stage=sec.querySelector('.ps-stage'),zone=sec.querySelector('.ps-card-zone'),rec=document.getElementById('psRec'),tracks=[...document.querySelectorAll('#psTracks li')],now=document.getElementById('psNow');
   const frags=[...card.querySelectorAll('.ps-frag')],steps=[...document.querySelectorAll('#psSteps li')],ph=card.querySelector('.pp-ph');
   const DESC=[...steps].map(li=>li.querySelector('span').innerHTML);
   const POSE=[-7,5,-4,6,-3,4];
@@ -1058,15 +1078,22 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     frags.forEach(f=>f.style.transform='');
     M=narrow()?'bottom':'side';
     sec.classList.toggle('ps-m',M==='bottom');
-    zone.style.transform='';
+    zone.style.transform='';zone.style.transformOrigin='';zone.style.height='';zone.style.alignItems='';if(M!=='side'){const hp=document.getElementById('h-pass');if(hp)hp.style.fontSize='';}
     let fit=1;const W=card.offsetWidth,H=card.offsetHeight,sr=stage.getBoundingClientRect(),cr=card.getBoundingClientRect(),pr=ph.getBoundingClientRect(),top=parseFloat(getComputedStyle(stage).paddingTop)||0,h=sr.height-top;
     const step=M==='side'?[104,80,.2]:[112,74,.04];
     geo=frags.map((f,i)=>{const [cx,cy]=local(f);
       const tx=W/2+(i%2?1:-1)*W*.035+i*6,ty=H*step[2]+(i===0?0:step[0]+(i-1)*step[1]);
       return {dx:tx-cx,dy:ty-cy,r:POSE[i]*.6,enter:W*.9};});
     if(M==='side'){
+      /* заголовок «Паспорт для каждой вещи.» подгоняется, чтобы не заходить под паспорт */
+      const hp=document.getElementById('h-pass'),l2=hp.querySelector('.l2');hp.style.fontSize='';
+      const zl=zone.getBoundingClientRect().left,cl=Math.min(zl,card.getBoundingClientRect().left)-card.offsetWidth*.08,avail=cl-hp.getBoundingClientRect().left-36;
+      const rg=document.createRange();rg.selectNodeContents(l2);const lw=rg.getBoundingClientRect().width;
+      if(lw>avail&&avail>0){hp.style.fontSize=(parseFloat(getComputedStyle(hp).fontSize)*avail/lw*.98).toFixed(1)+'px';}
       const R=Math.min(h*.29,240);
-      G={R,cx:Math.max(24,sr.width*.03)+R*.72,cy:top+h*.66,px:pr.left-sr.left+pr.width/2,py:pr.top-sr.top+pr.height/2,pw:pr.width*.84};
+      fit=Math.min(1,(h-28)/H);if(fit<1){zone.style.transformOrigin='50% 0';zone.style.height=(H*fit).toFixed(0)+'px';zone.style.alignItems='flex-start';zone.style.transform=`scale(${fit.toFixed(4)})`;}
+      const ps=ph.getBoundingClientRect();
+      G={R,cx:Math.max(24,sr.width*.03)+R*.72,cy:top+h*.66,px:ps.left-sr.left+ps.width/2,py:ps.top-sr.top+ps.height/2,pw:ps.width*.84};
     }else{
       const zr=zone.getBoundingClientRect(),R0=Math.min(sr.width*.42,170),deckH=H*step[2]+step[0]+4*step[1]+80;
       fit=Math.min(1,(sr.bottom-zr.top-R0*.55)/deckH);
@@ -1084,7 +1111,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     rec.style.width=rec.style.height=(2*G.R)+'px';
   }
   function reset(){frags.forEach(f=>{f.style.transform='';f.style.opacity='';});card.style.setProperty('--shell',1);card.style.setProperty('--landed',1);
-    steps.forEach(s=>s.classList.remove('on','done'));rec.style.transform='';rec.style.opacity='';zone.style.transform='';G={};sec.querySelector('.ps-text').style.opacity='';sec.classList.remove('ps-m');}
+    steps.forEach(s=>s.classList.remove('on','done'));rec.style.transform='';rec.style.opacity='';zone.style.transform='';zone.style.height='';G={};if(lead){lead.style.opacity='';lead.style.transform='';}sec.querySelector('.ps-text').style.opacity='';sec.classList.remove('ps-m');}
   function frame(){raf=0;
     const r=sc.getBoundingClientRect(),span=r.height-innerHeight,p=clamp(-r.top/span,0,1),B=M==='bottom';
     const q=ease2(clamp((p-(B?.62:.64))/.22,0,1)),fly=B?ease2(clamp((p-.70)/.26,0,1)):ease2(clamp((p-.80)/.17,0,1)),s=sOf(p);
@@ -1103,6 +1130,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     rec.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${sc2.toFixed(4)}) rotate(${spin.toFixed(1)}deg)`;
     rec.style.opacity=fly>=.995?'0':'1';
     card.style.setProperty('--landed',fly>=.995?1:0);
+    if(!B&&lead){const lo=clamp((fly-.85)/.15,0,1);lead.style.opacity=lo.toFixed(3);lead.style.transform=`translate3d(0,${((1-lo)*12).toFixed(1)}px,0)`;}
     const tf=1-clamp(fly*2.2,0,1),cur=Math.round(s);
     tracks.forEach((li,i)=>{li.classList.toggle('on',i===cur);
       if(B){li.style.opacity=(i===cur?tf*(1-Math.min(1,Math.abs(s-cur)*2.5)):0).toFixed(3);
@@ -1123,6 +1151,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
   }
   addEventListener('scroll',onScroll,{passive:true});
   let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(setup,120);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setup());
   rm.addEventListener&&rm.addEventListener('change',setup);
   addEventListener('load',setup);
   setup();
@@ -1330,6 +1359,16 @@ const nextFrame=f=>setTimeout(()=>requestAnimationFrame(f),document.hidden?600:4
     ctx.strokeStyle='rgba(234,232,215,.035)';ctx.lineWidth=1;const vx=c.width*.73;ctx.beginPath();ctx.moveTo(vx,0);ctx.lineTo(vx+3,c.height);ctx.stroke();}
   draw();addEventListener('resize',draw);})();
 
+
+/* ---------- шапка прячется при прокрутке вниз и возвращается при прокрутке вверх ---------- */
+(function(){const t=document.getElementById('top'),sh=document.getElementById('sheet');let y0=scrollY,acc=0;
+addEventListener('scroll',()=>{const y=scrollY,d=y-y0;y0=y;if(sh&&sh.classList.contains('open'))return;
+ acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;
+ const hero=document.querySelector('.hero'),lim=hero?hero.offsetTop+hero.offsetHeight-80:120;
+ if(y<lim){t.classList.remove('hide');return;}
+ if(acc>24)t.classList.add('hide');else if(acc<-24)t.classList.remove('hide');},{passive:true});
+t.addEventListener('focusin',()=>t.classList.remove('hide'));})();
+
 /* ---------- цели Метрики на лендинге ---------- */
 function goal(n){try{if(window.YM_ID&&window.ym)ym(window.YM_ID,'reachGoal',n)}catch(e){}}
 document.querySelectorAll('a[href="catalog.html"]').forEach(a=>a.addEventListener('click',()=>goal('cta_catalog')));
@@ -1337,4 +1376,4 @@ document.querySelectorAll('[data-goal]').forEach(a=>a.addEventListener('click',(
 </script>
 
 
-</body></html>
+<div class="fic" id="fic" role="note"><span><b>Дизайн-фикция.</b> TANGIBLE — учебный концепт: вещи, цены, люди и истории вымышлены.</span><button type="button" aria-label="Скрыть пометку" onclick="this.parentNode.classList.add('off');try{sessionStorage.setItem('tg_fic','1')}catch(e){}">×</button></div><script>try{if(sessionStorage.getItem("tg_fic"))document.getElementById("fic").classList.add("off")}catch(e){}</script></body></html>
