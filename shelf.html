@@ -642,7 +642,7 @@ p,li{text-wrap:pretty}
   .ps-grid{display:block}
   .ps .stair{font-size:34px}
   .ps-lead{display:none}
-  .ps-text{padding:6px 0 0;height:248px;box-sizing:border-box}
+  .ps-text{padding:6px 0 0;height:200px;box-sizing:border-box}
   .ps-steps{display:none}
   .ps-tracks li{font-size:22px}
   .ps-tracks li.on{font-size:22px}
@@ -673,6 +673,23 @@ p,li{text-wrap:pretty}
 @container site (min-width:901px) and (max-width:1300px){.hero h1.stair{font-size:clamp(44px,5.2cqi,68px)}}
 /* пластинка на главном экране подсвечивается так же, как камера, кассета и плеер — без второго ореола */
 .o-vinyl::before{display:none}
+/* 22.12 — правки по отзывам */
+/* «со слов владельца» в подписи трека: ярче и крупнее, не сливается с фоном */
+.ps-now .pp-s.s-o{color:#F0B98A!important;opacity:1!important;background:none!important;font-family:var(--serif);font-style:italic;font-size:1.2em;font-weight:500}
+/* паспорт меньше отступает от «Свежих находок» */
+.ps{padding-top:clamp(40px,5cqi,80px)}
+/* кнопка «Как на компьютере» — у правого края, внутри экрана */
+.view{position:fixed!important;left:auto!important;right:14px!important;bottom:14px!important;transform:none!important}
+@container site (max-width:900px){
+  /* «Освободите место» помещается в карточку на телефоне */
+  .final h2.stair#h-final{font-size:clamp(26px,8.6cqi,44px)}
+  /* паспорт на телефоне: без размытия под плашками — анимация легче для старых телефонов */
+  .ps .ps-card,.ps .ps-frag,.ps .ps-shell,.ps .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .ps .ps-frag{background:rgba(22,21,19,.92)!important}
+  .ps .ps-card,.ps .ps-frag,.ps .ps-rec{will-change:transform}
+  .ps .ps-card .pp-row{padding:10px 12px;gap:4px 10px}
+  .ps .ps-card .pp-row dd{font-size:15px}
+}
 /* ---------- свайп-ленты: истории и полки — только телефон (17.12) ---------- */
 .sw-ctl{display:none}
 @container site (max-width:900px){
@@ -933,7 +950,7 @@ p,li{text-wrap:pretty}
 .sim{margin:18px 0 0;font-size:13px;line-height:1.45;color:var(--ash);text-align:center}
 .form .nope{margin-top:14px;width:100%;justify-content:center}
 .adding[hidden]{display:none}
-.top{transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}.top.hide{transform:translateY(-105%)}@media (prefers-reduced-motion:reduce){.top{transition:background .3s}}.fic{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:8px 8px 8px 14px;border-radius:999px;font-size:13px;line-height:1.3;color:#EAE8D7;background:rgba(14,13,12,.72);border:1px solid rgba(234,232,215,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.fic b{font-weight:500;color:#E9B48E}.fic button{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#EAE8D7;background:rgba(234,232,215,.1)}.fic button:hover{background:rgba(234,232,215,.2)}.fic.off{display:none}</style>
+.top{transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}.top.hide{transform:translateY(-105%)}@media (prefers-reduced-motion:reduce){.top{transition:background .3s}}.fic{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:8px 8px 8px 14px;border-radius:999px;font-size:13px;line-height:1.3;color:#EAE8D7;background:rgba(14,13,12,.72);border:1px solid rgba(234,232,215,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.fic b{font-weight:500;color:#E9B48E}.fic button{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#EAE8D7;background:rgba(234,232,215,.1)}.fic button:hover{background:rgba(234,232,215,.2)}.fic.off{display:none}@media (max-width:900px){.fic{bottom:70px;font-size:12px}}</style>
 <!-- Яндекс.Метрика, счётчик 115212586 -->
 <script>window.YM_ID=115212586;
 if(window.YM_ID){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id="+window.YM_ID,"ym");
