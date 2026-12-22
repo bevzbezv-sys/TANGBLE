@@ -1131,6 +1131,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
       fit=Math.min(1,(h-28)/H);if(fit<1){zone.style.transformOrigin='50% 0';zone.style.height=(H*fit).toFixed(0)+'px';zone.style.alignItems='flex-start';zone.style.transform=`scale(${fit.toFixed(4)})`;}
       const ps=ph.getBoundingClientRect();
       G={R,cx:Math.max(24,sr.width*.03)+R*.72,cy:top+h*.66,px:ps.left-sr.left+ps.width/2,py:ps.top-sr.top+ps.height/2,pw:ps.width*.84};
+      if(lead){const tl=document.getElementById('h-pass').getBoundingClientRect(),lr=lead.getBoundingClientRect(),c2=card.getBoundingClientRect(),hh=lr.bottom-tl.top;G.dy=Math.max(0,((c2.bottom-tl.top)-hh)/2);}
     }else{
       const zr=zone.getBoundingClientRect(),R0=Math.min(sr.width*.42,170),deckH=H*step[2]+step[0]+4*step[1]+80;
       fit=Math.min(1,(sr.bottom-zr.top-R0*.36)/deckH);
@@ -1148,7 +1149,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     rec.style.width=rec.style.height=(2*G.R)+'px';
   }
   function reset(){frags.forEach(f=>{f.style.transform='';f.style.opacity='';});card.style.setProperty('--shell',1);card.style.setProperty('--landed',1);
-    steps.forEach(s=>s.classList.remove('on','done'));rec.style.transform='';rec.style.opacity='';zone.style.transform='';zone.style.height='';G={};if(lead){lead.style.opacity='';lead.style.transform='';}sec.querySelector('.ps-text').style.opacity='';sec.classList.remove('ps-m');}
+    steps.forEach(s=>s.classList.remove('on','done'));rec.style.transform='';rec.style.opacity='';zone.style.transform='';zone.style.height='';G={};if(lead){lead.style.opacity='';lead.style.transform='';}sec.querySelector('.ps-text').style.opacity='';sec.querySelector('.ps-text').style.transform='';sec.classList.remove('ps-m');}
   function frame(){raf=0;
     const r=sc.getBoundingClientRect(),span=r.height-innerHeight,p=clamp(-r.top/span,0,1),B=M==='bottom';
     const q=ease2(clamp((p-(B?.62:.64))/.22,0,1)),fly=B?ease2(clamp((p-.70)/.26,0,1)):ease2(clamp((p-.80)/.17,0,1)),s=sOf(p);
@@ -1167,6 +1168,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     rec.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${sc2.toFixed(4)}) rotate(${spin.toFixed(1)}deg)`;
     rec.style.opacity=fly>=.995?'0':'1';
     card.style.setProperty('--landed',fly>=.995?1:0);
+    if(!B&&G.dy){const mv=ease2(clamp((fly-.55)/.45,0,1));sec.querySelector('.ps-text').style.transform=`translate3d(0,${(G.dy*mv).toFixed(1)}px,0)`;}
     if(!B&&lead){const lo=clamp((fly-.85)/.15,0,1);lead.style.opacity=lo.toFixed(3);lead.style.transform=`translate3d(0,${((1-lo)*12).toFixed(1)}px,0)`;}
     const tf=1-clamp(fly*2.2,0,1),cur=Math.round(s);
     tracks.forEach((li,i)=>{li.classList.toggle('on',i===cur);
