@@ -690,6 +690,18 @@ p,li{text-wrap:pretty}
   .ps .ps-card .pp-row{padding:10px 12px;gap:4px 10px}
   .ps .ps-card .pp-row dd{font-size:15px}
 }
+/* 22.12 вечер — телефон: паспорт без прокруточной анимации */
+@container site (max-width:900px){
+  .ps.static .ps-scroll{height:auto}
+  .ps.static .ps-stage{position:static;height:auto;padding-top:0}
+  .ps.static .ps-text{height:auto;padding:0 0 18px}
+  .ps.static .ps-lead{display:block;margin-top:14px}
+  .ps.static .ps-steps,.ps.static .ps-disc,.ps.static .ps-now,.ps.static .ps-tracks{display:none}
+  .ps.static .ps-card-zone{transform:none!important;height:auto!important}
+  .ps.static .ps-card{transform:none!important;width:100%}
+  .ps.static .ps-frag{opacity:0;transform:translate3d(0,18px,0)!important;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .ps.static .ps-frag.in{opacity:1;transform:none!important}
+}
 /* ---------- свайп-ленты: истории и полки — только телефон (17.12) ---------- */
 .sw-ctl{display:none}
 @container site (max-width:900px){
