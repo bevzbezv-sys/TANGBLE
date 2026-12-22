@@ -642,7 +642,7 @@ p,li{text-wrap:pretty}
   .ps-grid{display:block}
   .ps .stair{font-size:34px}
   .ps-lead{display:none}
-  .ps-text{padding:6px 0 0;height:200px;box-sizing:border-box}
+  .ps-text{padding:6px 0 0;height:252px;box-sizing:border-box}
   .ps-steps{display:none}
   .ps-tracks li{font-size:22px}
   .ps-tracks li.on{font-size:22px}
@@ -701,6 +701,14 @@ p,li{text-wrap:pretty}
   .ps.static .ps-card{transform:none!important;width:100%}
   .ps.static .ps-frag{opacity:0;transform:translate3d(0,18px,0)!important;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
   .ps.static .ps-frag.in{opacity:1;transform:none!important}
+}
+
+/* 22.12 ночь — телефон: анимация вернулась, но без плашек: строки паспорта идут лесенкой текстом
+   и обретают фон только когда собираются в карточку (--shell от 0 до 1) */
+@container site (max-width:900px){
+  .ps.ps-m .ps-card .ps-frag{background:rgba(22,21,19,calc(.9*var(--shell,1)))!important;border-color:rgba(234,232,215,calc(.14*var(--shell,1)))!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .ps.ps-m .ps-card .ps-frag::before,.ps.ps-m .ps-card .ps-frag::after{display:none!important}
+  .ps.ps-m .ps-card .ps-frag dd{color:var(--milk)}
 }
 /* ---------- свайп-ленты: истории и полки — только телефон (17.12) ---------- */
 .sw-ctl{display:none}
@@ -1109,9 +1117,9 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     sec.classList.toggle('ps-m',M==='bottom');
     zone.style.transform='';zone.style.transformOrigin='';zone.style.height='';zone.style.alignItems='';if(M!=='side'){const hp=document.getElementById('h-pass');if(hp)hp.style.fontSize='';}
     let fit=1;const W=card.offsetWidth,H=card.offsetHeight,sr=stage.getBoundingClientRect(),cr=card.getBoundingClientRect(),pr=ph.getBoundingClientRect(),top=parseFloat(getComputedStyle(stage).paddingTop)||0,h=sr.height-top;
-    const step=M==="side"?[104,80,.2]:[96,60,.03];
+    const step=M==="side"?[104,80,.2]:[150,76,.02];
     geo=frags.map((f,i)=>{const [cx,cy]=local(f);
-      const tx=W/2+(i%2?1:-1)*W*.035+i*6,ty=H*step[2]+(i===0?0:step[0]+(i-1)*step[1]);
+      const tx=M==='side'?W/2+(i%2?1:-1)*W*.035+i*6:W/2-W*.07+i*W*.028,ty=H*step[2]+(i===0?0:step[0]+(i-1)*step[1]);
       return {dx:tx-cx,dy:ty-cy,r:POSE[i]*.6,enter:W*.9};});
     if(M==='side'){
       /* заголовок «Паспорт для каждой вещи.» подгоняется, чтобы не заходить под паспорт */
@@ -1149,7 +1157,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
       sec.querySelector('.ps-text').style.opacity=(1-clamp(q*1.6,0,1)).toFixed(3);}
     let last=-1;frags.forEach((f,i)=>{if(p>=.04+i*.085)last=i;});
     frags.forEach((f,i)=>{const t0=.04+i*.085,e=ease(clamp((p-t0)/.07,0,1)),g=geo[i],k=1-q;let x,y,rot,scl=1;
-      if(B){x=(g.dx+(g.sx-g.dx)*(1-e))*k;y=(g.dy+(g.sy-g.dy)*(1-e))*k;rot=g.r*k*e;const s0=.55+.45*e;scl=s0+(1-s0)*q;}
+      if(B){x=(g.dx+(g.sx-g.dx)*(1-e))*k;y=(g.dy+(g.sy-g.dy)*(1-e))*k;rot=0;const s0=.82+.18*e;scl=s0+(1-s0)*q;}
       else{x=g.dx*k+(1-e)*g.enter;y=g.dy*k+(1-e)*50;rot=g.r*k+(1-e)*10;}
       const dim=(i<last)?(.5+.5*q):1;
       f.style.opacity=(e*dim).toFixed(3);
@@ -1173,7 +1181,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
   }
   function onScroll(){if(on&&!raf)raf=requestAnimationFrame(frame);}
   function setup(){
-    const want=!rm.matches&&sec.getBoundingClientRect().width>900;
+    const want=!rm.matches;
     sec.classList.toggle('static',!want);
     reset();
     if(want){on=true;measure();frame();}else{on=false;steps.forEach(s=>s.classList.add('done'));
@@ -1183,7 +1191,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
         fr.forEach((f,i)=>{f.style.transitionDelay=(i*70)+'ms';io.observe(f);});}else sec.querySelectorAll('.ps-frag').forEach(f=>f.classList.add('in'));}
   }
   addEventListener('scroll',onScroll,{passive:true});
-  let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw&&!on)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(setup,120);});
+  let rt=0,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw&&M==='bottom')return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(setup,120);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setup());
   rm.addEventListener&&rm.addEventListener('change',setup);
   addEventListener('load',setup);

@@ -642,7 +642,7 @@ p,li{text-wrap:pretty}
   .ps-grid{display:block}
   .ps .stair{font-size:34px}
   .ps-lead{display:none}
-  .ps-text{padding:6px 0 0;height:200px;box-sizing:border-box}
+  .ps-text{padding:6px 0 0;height:252px;box-sizing:border-box}
   .ps-steps{display:none}
   .ps-tracks li{font-size:22px}
   .ps-tracks li.on{font-size:22px}
@@ -701,6 +701,14 @@ p,li{text-wrap:pretty}
   .ps.static .ps-card{transform:none!important;width:100%}
   .ps.static .ps-frag{opacity:0;transform:translate3d(0,18px,0)!important;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
   .ps.static .ps-frag.in{opacity:1;transform:none!important}
+}
+
+/* 22.12 ночь — телефон: анимация вернулась, но без плашек: строки паспорта идут лесенкой текстом
+   и обретают фон только когда собираются в карточку (--shell от 0 до 1) */
+@container site (max-width:900px){
+  .ps.ps-m .ps-card .ps-frag{background:rgba(22,21,19,calc(.9*var(--shell,1)))!important;border-color:rgba(234,232,215,calc(.14*var(--shell,1)))!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .ps.ps-m .ps-card .ps-frag::before,.ps.ps-m .ps-card .ps-frag::after{display:none!important}
+  .ps.ps-m .ps-card .ps-frag dd{color:var(--milk)}
 }
 /* ---------- свайп-ленты: истории и полки — только телефон (17.12) ---------- */
 .sw-ctl{display:none}
