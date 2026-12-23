@@ -710,6 +710,67 @@ p,li{text-wrap:pretty}
   .ps.ps-m .ps-card .ps-frag::before,.ps.ps-m .ps-card .ps-frag::after{display:none!important}
   .ps.ps-m .ps-card .ps-frag dd{color:var(--milk)}
 }
+
+/* ===== v3 (23.12): паспорт собирается в карточку как в каталоге — фото слева, поля справа, продавец и цена ===== */
+@container site (min-width:901px){.ps-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.ps-v3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(18px,2cqi,26px);width:min(100%,780px);padding:14px!important;border-radius:30px}
+.ps-v3 .ps-shell{border-radius:30px}
+.ps-v3 .pv-ph{position:relative;align-self:start;aspect-ratio:1;border-radius:20px;overflow:hidden;background:rgba(8,8,12,calc(.5*var(--shell,1)))}
+.ps-v3 .pp-ph{display:block;width:100%;height:100%;aspect-ratio:1;padding:8%;background:transparent!important;border-radius:0;box-sizing:border-box}
+.ps-v3 .pv-body{display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px 8px 4px 0}
+.ps-v3 .pv-head{display:block;position:relative;padding:calc(12px*var(--u)) calc(14px*var(--u))}
+.ps-v3 .pv-from{display:block;font-size:14px;color:#D9B48E;padding-right:40px}
+.ps-v3 .pp-title{font-size:clamp(24px,2.1cqi,32px);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin:8px 0 8px}
+.ps-v3 .pv-meta{display:block;font-size:14px;color:#CFCAC0}
+.ps-v3 .pp-rows{display:grid;gap:calc(6px*var(--u))}
+.ps-v3 .pp-row{position:relative;grid-template-columns:112px minmax(0,1fr) auto;grid-template-areas:none;row-gap:0;column-gap:10px;align-items:center;
+  padding:calc(10px + 2px*var(--u)) calc(14px*var(--u));border-radius:calc(16px*var(--u));
+  border-top:1px solid rgba(234,232,215,calc(.13*var(--shell,1)))}
+.ps-v3 .pp-row dt,.ps-v3 .pp-row dd,.ps-v3 .pp-row .pp-s{grid-area:auto}
+.ps-v3 .pp-row dt{font-size:13px;color:#A9A398}
+.ps-v3 .pp-row dd{font-size:14px;line-height:1.35}
+.ps-v3 .pp-s{border-radius:999px;padding:5px 10px;font-size:12px;transform:none}
+.ps-v3 .s-v{background:#C24E36;color:#FFF1E8}
+.ps-v3 .s-r{background:var(--milk);color:#151512}
+.ps-v3 .s-o{background:none;padding:0;font-size:15px;color:#E3A06E}
+.ps-v3 .pv-foot{display:grid;gap:14px;padding:calc(12px*var(--u)) calc(14px*var(--u));margin-top:auto;position:relative}
+.ps-v3 .pv-seller{margin:0;font-size:13px;color:#A9A398;border-top:1px solid rgba(234,232,215,calc(.13*var(--shell,1)));padding-top:12px}
+.ps-v3 .pv-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ps-v3 .pv-buy .price{font-size:28px;font-weight:300;color:#E9A86B;letter-spacing:-.01em}
+.ps-v3 .pv-buy .btn{padding:12px 20px;font-size:15px;gap:10px;pointer-events:auto}
+/* до сборки фрагменты — «папки», после сборки — строки карточки без своих плашек */
+.ps .ps-card.ps-v3 .ps-frag{background:color-mix(in srgb,#201E1C calc(var(--u)*100%),transparent)!important}
+.ps .ps-card.ps-v3 .pp-row.ps-frag:first-child{border-top-color:rgba(234,232,215,calc(.13*var(--shell,1)))}
+.ps.static .ps-v3{--shell:1}
+@media (min-width:901px) and (max-height:820px){.ps-v3 .pp-title{font-size:26px}}
+@container site (max-width:900px){
+  .ps-v3{grid-template-columns:84px minmax(0,1fr);gap:10px 14px;padding:12px!important;border-radius:26px}
+  .ps-v3 .pv-body{display:contents}
+  .ps-v3 .pv-ph{grid-column:1;grid-row:1;align-self:center;border-radius:14px}
+  .ps-v3 .pv-head{grid-column:2;grid-row:1;padding:0}
+  .ps-v3 .pv-from{font-size:12px;padding-right:0}
+  .ps-v3 .pp-title{font-size:20px;margin:4px 0}
+  .ps-v3 .pv-meta{font-size:13px}
+  .ps-v3 .pp-rows,.ps-v3 .pv-foot{grid-column:1/-1}
+  .ps-v3 .pp-row{grid-template-columns:1fr auto;grid-template-areas:"t s" "d d";row-gap:4px;padding:9px 2px}
+  .ps-v3 .pp-row dt{grid-area:t}.ps-v3 .pp-row dd{grid-area:d}.ps-v3 .pp-row .pp-s{grid-area:s}
+  .ps-v3 .pv-foot{padding:0 2px;gap:10px}
+  .ps-v3 .pv-buy .price{font-size:24px}
+  .ps.ps-m .ps-card.ps-v3 .ps-frag{background:transparent!important}
+}
+.ps-v3{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.ps-v3 .pp-row{grid-template-columns:100px minmax(0,1fr) auto}
+@container site (min-width:901px){.ps .ps-text{z-index:4}}
+/* ноутбуки поуже: фото рядом с заголовком, поля под ним — чтобы текст не сжимался в столбик */
+@container site (min-width:901px) and (max-width:1240px){
+  .ps-v3{grid-template-columns:120px minmax(0,1fr);gap:12px 18px;width:min(100%,520px)}
+  .ps-v3 .pv-body{display:contents}
+  .ps-v3 .pv-ph{grid-column:1;grid-row:1;align-self:center;border-radius:16px}
+  .ps-v3 .pv-head{grid-column:2;grid-row:1}
+  .ps-v3 .pp-rows,.ps-v3 .pv-foot{grid-column:1/-1}
+  .ps-v3 .pp-row{grid-template-columns:130px minmax(0,1fr) auto}
+}
+@container site (min-width:1241px){.ps-v3{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}.ps-v3 .pp-row{grid-template-columns:96px minmax(0,1fr) auto}}
 /* ---------- свайп-ленты: истории и полки — только телефон (17.12) ---------- */
 .sw-ctl{display:none}
 @container site (max-width:900px){
@@ -885,28 +946,26 @@ ym(window.YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.r
           </ol>
         </div>
         <div class="ps-card-zone">
-          <article class="pp-card ps-card" id="ppCard" aria-label="Пример паспорта предмета">
+          <article class="pp-card ps-card ps-v3" id="ppCard" aria-label="Пример паспорта пластинки в каталоге">
             <div class="ps-shell glass gleam" aria-hidden="true"></div>
-            <header class="pp-top ps-chrome">
-              <span class="pp-no">Паспорт № TG-04172</span>
-              <span class="pp-cat">Винил</span>
-            </header>
-            <div class="pp-id ps-frag" data-f="0" style="--glow:#C24E36" data-tab="Пластинка">
-              <span class="art pp-ph" data-obj="vinyl"></span>
-              <div>
-                <h3 class="pp-title">Unknown Pleasures</h3>
-                <p class="pp-sub">Joy Division, первый пресс 1979 года</p>
-                <p class="pp-own">В&nbsp;коллекции Сергея из&nbsp;Казани с&nbsp;2011 года</p>
+            <div class="pv-ph"><span class="art pp-ph" data-obj="vinyl"></span></div>
+            <div class="pv-body">
+              <div class="pv-head ps-frag" data-f="0" style="--glow:#C24E36" data-tab="Пластинка">
+                <span class="pv-from">Из Казани · 1979 · 1&nbsp;экземпляр</span>
+                <h3 class="pp-title">Joy Division — Unknown Pleasures</h3>
+                <span class="pv-meta">Factory Records, первый пресс</span>
+              </div>
+              <dl class="pp-rows">
+                <div class="pp-row ps-frag" style="--glow:#E5562F" data-tab="Проверено" data-f="1"><dt>Фото</dt><dd>6&nbsp;снимков этого экземпляра</dd><span class="pp-s s-v">Проверено</span></div>
+                <div class="pp-row ps-frag" style="--glow:#EAE8D7" data-tab="Справочник" data-f="2"><dt>Каталожный номер</dt><dd>FACT 10, Великобритания</dd><span class="pp-s s-r">Справочник</span></div>
+                <div class="pp-row ps-frag" style="--glow:#E5562F" data-tab="Проверено" data-f="3"><dt>Матрица на&nbsp;канавке</dt><dd>Совпадает с&nbsp;первым прессом</dd><span class="pp-s s-v">Проверено</span></div>
+                <div class="pp-row ps-frag" style="--glow:#DE8A43" data-tab="Со слов владельца" data-f="4"><dt>Состояние</dt><dd>Конверт потёрт, пластинка без царапин</dd><span class="pp-s s-o">со&nbsp;слов владельца</span></div>
+              </dl>
+              <div class="pv-foot ps-frag" style="--glow:#DE8A43" data-tab="Продавец" data-f="5">
+                <p class="pv-seller">Продаёт: Сергей, Казань · состояние: Хорошее</p>
+                <div class="pv-buy"><span class="price">5&nbsp;200&nbsp;₽</span><a class="btn btn-primary" href="catalog.html"><span>Добавить на&nbsp;полку</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></div>
               </div>
             </div>
-            <dl class="pp-rows">
-              <div class="pp-row ps-frag" style="--glow:#E5562F" data-tab="Проверено" data-f="1"><dt>Фото</dt><dd>6&nbsp;снимков этого экземпляра, сняты 12&nbsp;декабря</dd><span class="pp-s s-v">Проверено</span></div>
-              <div class="pp-row ps-frag" style="--glow:#EAE8D7" data-tab="Справочник" data-f="2"><dt>Каталожный номер</dt><dd>FACT 10, Factory Records, Великобритания</dd><span class="pp-s s-r">Справочник</span></div>
-              <div class="pp-row ps-frag" style="--glow:#E5562F" data-tab="Проверено" data-f="3"><dt>Матрица на&nbsp;канавке</dt><dd>Совпадает со&nbsp;справочником первого пресса</dd><span class="pp-s s-v">Проверено</span></div>
-              <div class="pp-row ps-frag" style="--glow:#DE8A43" data-tab="Со слов владельца" data-f="4"><dt>Состояние</dt><dd>Конверт потёрт по&nbsp;углам, пластинка без царапин</dd><span class="pp-s s-o">со&nbsp;слов владельца</span></div>
-              <div class="pp-row ps-frag" style="--glow:#DE8A43" data-tab="Со слов владельца" data-f="5"><dt>Комплект</dt><dd>Пластинка, конверт, внутренний вкладыш</dd><span class="pp-s s-o">со&nbsp;слов владельца</span></div>
-            </dl>
-            <footer class="pp-foot ps-chrome">Паспорт переходит к&nbsp;новому владельцу вместе с&nbsp;пластинкой.</footer>
           </article>
         </div>
       </div>
@@ -1119,7 +1178,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
     let fit=1;const W=card.offsetWidth,H=card.offsetHeight,sr=stage.getBoundingClientRect(),cr=card.getBoundingClientRect(),pr=ph.getBoundingClientRect(),top=parseFloat(getComputedStyle(stage).paddingTop)||0,h=sr.height-top;
     const step=M==="side"?[104,80,.2]:[150,76,.02];
     geo=frags.map((f,i)=>{const [cx,cy]=local(f);
-      const tx=M==='side'?W/2+(i%2?1:-1)*W*.035+i*6:W/2-W*.07+i*W*.028,ty=H*step[2]+(i===0?0:step[0]+(i-1)*step[1]);
+      const tx=M==='side'?W*.62+(i%2?1:-1)*W*.03+i*5:W/2-W*.07+i*W*.028,ty=M==='side'?H*(.1+i*.15):H*step[2]+(i===0?0:step[0]+(i-1)*step[1]);
       return {dx:tx-cx,dy:ty-cy,r:POSE[i]*.6,enter:W*.9};});
     if(M==='side'){
       /* заголовок «Паспорт для каждой вещи.» подгоняется, чтобы не заходить под паспорт */
@@ -1127,11 +1186,11 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
       const zl=zone.getBoundingClientRect().left,cl=Math.min(zl,card.getBoundingClientRect().left)-card.offsetWidth*.08,avail=cl-hp.getBoundingClientRect().left-36;
       const rg=document.createRange();rg.selectNodeContents(l2);const lw=rg.getBoundingClientRect().width;
       if(lw>avail&&avail>0){hp.style.fontSize=(parseFloat(getComputedStyle(hp).fontSize)*avail/lw*.98).toFixed(1)+'px';}
-      const R=Math.min(h*.29,240);
+      const R=Math.min(h*.36,310);
       fit=Math.min(1,(h-28)/H);if(fit<1){zone.style.transformOrigin='50% 0';zone.style.height=(H*fit).toFixed(0)+'px';zone.style.alignItems='flex-start';zone.style.transform=`scale(${fit.toFixed(4)})`;}
       const ps=ph.getBoundingClientRect();
-      G={R,cx:Math.max(24,sr.width*.03)+R*.72,cy:top+h*.66,px:ps.left-sr.left+ps.width/2,py:ps.top-sr.top+ps.height/2,pw:ps.width*.84};
-      if(lead){const tl=document.getElementById('h-pass').getBoundingClientRect(),lr=lead.getBoundingClientRect(),c2=card.getBoundingClientRect(),hh=lr.bottom-tl.top;G.dy=Math.max(0,((c2.bottom-tl.top)-hh)/2);}
+      G={R,cx:R*.5,cy:top+h*.62,px:ps.left-sr.left+ps.width/2,py:ps.top-sr.top+ps.height/2,pw:ps.width*.84};
+      
     }else{
       const zr=zone.getBoundingClientRect(),R0=Math.min(sr.width*.42,170),deckH=H*step[2]+step[0]+4*step[1]+80;
       fit=Math.min(1,(sr.bottom-zr.top-R0*.36)/deckH);
@@ -1164,7 +1223,7 @@ track.addEventListener('scroll',()=>requestAnimationFrame(syncCar),{passive:true
       f.style.opacity=(e*dim).toFixed(3);
       f.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${scl.toFixed(3)})`;});
     const {R,cx,cy,px,py,pw}=G,sc2=1+(pw/(2*R)-1)*fly;
-    const X=cx-R+(px-cx)*fly,Y=cy-R+(py-cy)*fly,spin=p*900;
+    const fx=B?fly:1-Math.pow(1-fly,2),fy=B?fly:fly*fly,X=cx-R+(px-cx)*fx,Y=cy-R+(py-cy)*fy,spin=p*900;
     rec.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) scale(${sc2.toFixed(4)}) rotate(${spin.toFixed(1)}deg)`;
     rec.style.opacity=fly>=.995?'0':'1';
     card.style.setProperty('--landed',fly>=.995?1:0);
